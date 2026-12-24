@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Story"><meta name="generator" content="Marketing Engine"><title>Today's story</title><style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,sans-serif;background:#12152b;color:#eef0ff;padding:max(22px,env(safe-area-inset-top)) 22px 40px;max-width:460px;margin:0 auto}
+h1{font-size:30px;letter-spacing:-.02em;margin:0 0 2px;line-height:1.15}p{margin:0;color:#a9b0d8}video,img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:24px;margin:18px 0;background:#1f2450}
+button,.save{display:block;width:100%;border:0;border-radius:18px;padding:18px;font:700 19px system-ui,sans-serif;text-align:center;text-decoration:none;background:#a5ecff;color:#0e1230}button:disabled{opacity:.55}.save{background:none;color:#a5ecff;font-weight:600;font-size:17px}
+ol{padding-left:22px;margin:14px 0 28px}li{margin:8px 0}.next{border-top:1px solid #2b3166;padding-top:18px}</style></head><body>
+<h1 id="t">Today's story</h1><p id="n"></p><div id="v"></div><button id="b" disabled>Getting it ready</button><a class="save" id="s" download>Save it instead</a>
+<ol><li>Share, then TikTok. Or save it and add it in TikTok with the plus.</li><li>Tap <b>Your Story</b>, not Next.</li><li>If TikTok asks about promotional content, say it's your own brand.</li></ol>
+<p class="next" id="x"></p>
+<script>
+const L=[{"at":"2026-12-24T17:04:00Z","url":"https://moizkhanr.github.io/apps/media/3f92c653bd608154.mp4","name":"Use Your Fist","app":"Ladle","file":"Ladle_Use_Your_Fist.mp4"},{"at":"2026-12-25T16:40:00Z","url":"https://moizkhanr.github.io/apps/media/ed9e3ce6f5758a7e.mp4","name":"Boxing Day","app":"Price Guard","file":"Price_Guard_Boxing_Day.mp4"},{"at":"2026-12-26T16:35:00Z","url":"https://moizkhanr.github.io/apps/media/beff69e6a49709ff.mp4","name":"Biryani For Six","app":"Mama\u0027s Grocery","file":"Mama_s_Grocery_Biryani_For_Six.mp4"}];const day=d=>new Date(d).toDateString(),now=new Date();let i=L.findIndex(c=>day(c.at)===day(now));if(i<0){i=L.findLastIndex(c=>new Date(c.at)<=now);if(i<0)i=0}
+const c=L[i],$=x=>document.getElementById(x),mp4=c.url.endsWith('.mp4'),m=document.createElement(mp4?'video':'img');$('n').textContent=c.name+', for '+c.app;
+if(mp4)Object.assign(m,{controls:true,loop:true,muted:true,autoplay:true,playsInline:true});m.src=c.url;$('v').append(m);$('s').href=c.url;$('s').download=c.file;
+const n=L[i+1];$('x').textContent=n?'Next: '+n.name+', '+new Date(n.at).toLocaleDateString([],{weekday:'long'}):'The next one shows up here by itself.';
+fetch(c.url).then(r=>r.blob()).then(b=>{const f=new File([b],c.file,{type:mp4?'video/mp4':b.type}),ok=navigator.canShare&&navigator.canShare({files:[f]});$('b').disabled=false;$('b').textContent=ok?'Share it':'Save it';$('s').hidden=!ok;
+$('b').onclick=()=>ok?navigator.share({files:[f]}).catch(()=>{}):$('s').click()}).catch(()=>{$('b').textContent='Use the link below'});
+</script></body></html>
